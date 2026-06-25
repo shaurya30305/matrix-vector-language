@@ -1,0 +1,39 @@
+# Control Flow - For Loop (Vector Sum)
+# Sum the rows of an n x 3 matrix
+
+# Define the number of rows
+type int n := 5;  # Fixed at 5 as specified
+
+# Create the matrix
+type matrix V := init(n, 3);
+
+# Get input values for the matrix
+PRINT(1);  # Indicator for matrix input
+FOR(i, 0, n-1) {
+  FOR(j, 0, 2) {  # 3 columns (0, 1, 2)
+    PRINT(i);
+    PRINT(j);
+    V[i][j] := INPUT(float)
+  }
+};
+
+# Initialize the sum vector with zeros
+type vector vector_sum := init(3);
+FOR(j, 0, 2) {
+  vector_sum[j] := 0.0
+};
+
+# Sum each row vector
+FOR(i, 0, n-1) {
+  # Add current row to vector_sum
+  FOR(j, 0, 2) {
+    vector_sum[j] := vector_sum[j] + V[i][j]
+  }
+};
+
+# Print the results
+PRINT(2);  # Indicator for original matrix
+PRINT(V);
+
+PRINT(3);  # Indicator for sum vector
+PRINT(vector_sum)

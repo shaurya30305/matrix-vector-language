@@ -1,0 +1,98 @@
+# Eigenvalues Calculator (2x2 Matrix)
+# This program calculates eigenvalues for a 2x2 matrix by solving the characteristic polynomial
+
+# Get the 2x2 matrix input
+PRINT(1);  # Indicator to enter matrix elements
+type matrix A := init(2, 2);  # Create a 2x2 matrix
+
+# Input matrix elements
+FOR(i, 0, 1) {
+  FOR(j, 0, 1) {
+    PRINT(i);
+    PRINT(j);
+    A[i][j] := INPUT(float)
+  }
+};
+
+# Extract matrix elements for clarity
+type float a := A[0][0];
+type float b := A[0][1];
+type float c := A[1][0];
+type float d := A[1][1];
+
+# Calculate trace of the matrix (sum of diagonal elements)
+type float trace := a + d;
+
+# Calculate determinant of the matrix (ad - bc)
+type float det := _||A||_;
+
+# Calculate discriminant for the quadratic formula
+type float D := trace * trace - 4.0 * det;
+
+# Check if discriminant is non-negative (real eigenvalues)
+IF D > 0.0 THEN {
+  # Calculate square root of discriminant using Babylonian method
+  # Initial guess: x₀ = D/2 (a simple starting point)
+  type float sqrt_D := D / 2.0;
+  
+  # Perform 5 iterations of x_{n+1} = 0.5 * (x_n + D/x_n)
+  # This converges quickly for most values
+  type int iter := 0;
+  FOR(iter, 0, 10) {  # 5 iterations (0 to 4)
+    sqrt_D := 0.5 * (sqrt_D + D / sqrt_D)
+  };
+  
+  # First eigenvalue: (trace + sqrt(D)) / 2
+  type float eigenvalue1 := (trace + sqrt_D) / 2.0;
+  
+  # Second eigenvalue: (trace - sqrt(D)) / 2
+  type float eigenvalue2 := (trace - sqrt_D) / 2.0;
+  
+  # Print the results
+  PRINT(2);  # Indicator for original matrix
+  PRINT(A);
+  
+  PRINT(3);  # Indicator for eigenvalues
+  PRINT(eigenvalue1);
+  PRINT(eigenvalue2)
+} ELSE {
+  # Handle D == 0 case (repeated eigenvalue)
+  IF D == 0.0 THEN {
+    type float eigenvalue := trace / 2.0;
+    
+    # Print the results
+    PRINT(2);  # Indicator for original matrix
+    PRINT(A);
+    
+    PRINT(3);  # Indicator for eigenvalues
+    PRINT(eigenvalue);
+    PRINT(eigenvalue)
+  } ELSE {
+    # Complex eigenvalues case (D < 0)
+    PRINT(2);  # Indicator for original matrix
+    PRINT(A);
+    
+    PRINT(9999);  # Error code: Complex eigenvalues
+  };
+
+  # Calculate and print the real and imaginary parts
+  type float real_part := trace / 2.0;
+  
+  # Calculate square root of -D using Babylonian method
+  type float abs_D := 0.0 - D;  # Since D is negative, -D is positive
+  
+  # Initial guess
+  type float imag_part := abs_D / 2.0;
+  
+  # Perform 5 iterations of the Babylonian method
+  type int iter := 0;
+  FOR(iter, 0, 10) {  # 5 iterations (0 to 4)
+    imag_part := 0.5 * (imag_part + abs_D / imag_part)
+  };
+  
+  PRINT(4);  # Indicator for real part
+  PRINT(real_part);
+  
+  PRINT(5);  # Indicator for imaginary part
+  PRINT(imag_part)
+}

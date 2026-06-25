@@ -1,0 +1,43 @@
+# Magnitude of Matrix
+# Computes the Frobenius norm (square root of sum of squares of all elements)
+
+# Get the dimensions of the matrix
+PRINT(1);
+type int rows := INPUT(int);
+PRINT(2);
+type int cols := INPUT(int);
+
+# Create the matrix
+type matrix A := init(rows, cols);
+
+# Input matrix elements
+PRINT(3);
+FOR(i, 0, rows-1) {
+  FOR(j, 0, cols-1) {
+    PRINT(i);
+    PRINT(j);
+    A[i][j] := INPUT(float)
+  }
+};
+
+# Calculate sum of squares of all elements
+type float sum_of_squares := 0.0;
+FOR(i, 0, rows-1) {
+  FOR(j, 0, cols-1) {
+    sum_of_squares := sum_of_squares + A[i][j] * A[i][j]
+  }
+};
+
+# Calculate square root of sum using Babylonian method
+type float magnitude := sum_of_squares / 2.0;  # Initial guess
+# Iterate 5 times to get good approximation of square root
+FOR(iter, 0, 10) {
+  magnitude := 0.5 * (magnitude + sum_of_squares / magnitude)
+};
+
+# Print the results
+PRINT(4);  # Indicator for original matrix
+PRINT(A);
+
+PRINT(5);  # Indicator for matrix magnitude
+PRINT(magnitude)

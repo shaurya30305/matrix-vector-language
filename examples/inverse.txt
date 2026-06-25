@@ -1,0 +1,86 @@
+# Matrix Inverse Calculator
+# Get matrix dimension from user
+PRINT(0);  # Indicator to enter dimension
+type int dim := INPUT(int);
+# Create matrices
+type matrix A := init(dim, dim);  # Original matrix
+type matrix cofactor := init(dim, dim);  # Cofactor matrix
+type matrix adjoint := init(dim, dim);  # Adjoint matrix
+type matrix inverse := init(dim, dim);  # Inverse matrix
+type matrix minor := init(dim - 1, dim - 1);
+type int minor_row := 0;
+type int minor_col := 0;
+# Input matrix elements
+PRINT(1);  # Indicator for matrix input
+FOR(i, 0, dim-1) {
+  FOR(j, 0, dim-1) {
+    PRINT(i);
+    PRINT(j);
+    A[i][j] := INPUT(float)
+  }
+};
+# Calculate determinant of A
+type float det := _||A||_;
+# Check if inverse exists
+IF det == 0.0 THEN {
+  PRINT(9999)  # Error code: matrix not invertible
+} ELSE {
+  # Calculate cofactor matrix
+  FOR(i, 0, dim-1) {
+    FOR(j, 0, dim-1) {
+      # Create minor matrix (A with row i and column j removed)
+     
+      # Fill minor matrix
+      minor_row := 0;
+      FOR(r, 0, dim-1) {
+        IF r == i THEN {
+          r := r + 0;
+        } ELSE {
+          minor_col := 0;
+          FOR(c, 0, dim-1) {
+            IF c == j THEN {
+              c := c + 0;
+            } ELSE {
+              minor[minor_row][minor_col] := A[r][c];
+              minor_col := minor_col + 1
+            }
+          };
+          minor_row := minor_row + 1
+        }
+      };
+      
+      # Calculate minor determinant
+      type float minor_det := _||minor||_;
+      
+      # Fix: Define sign variable before the if-then-else block
+      type float sign := 1.0;
+      # Calculate cofactor with sign adjustment
+      IF (i+j) % 2 == 1 THEN {
+        sign := 0.0 - 1.0
+      }
+      ELSE {
+      sign := 1.0
+      };
+      
+      cofactor[i][j] := sign * minor_det
+    }
+  };
+  
+  # Calculate adjoint (transpose of cofactor)
+  adjoint := cofactor^T;  # Fixed: Using the correct transpose syntax
+  
+  # Calculate inverse: (1/det) * adjoint
+  type float inv_det := 1.0 / det;
+  FOR(i, 0, dim-1) {
+    FOR(j, 0, dim-1) {
+      inverse[i][j] := inv_det * adjoint[i][j]
+    }
+  };
+  
+  # Print results
+  PRINT(2);  # Indicator for original matrix
+  PRINT(A);
+  
+  PRINT(3);  # Indicator for inverse matrix
+  PRINT(inverse)
+}

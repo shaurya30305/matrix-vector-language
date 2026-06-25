@@ -1,0 +1,125 @@
+# Gaussian Elimination Program (Ax = b)
+# Get the dimensions of matrix A
+PRINT(1);
+type int rows := INPUT(int);
+PRINT(2);
+type int cols := INPUT(int);
+# Check if matrix is square (required for inverse)
+IF rows == cols THEN {
+  rows := rows + 0;
+ PRINT(0)
+} ELSE {
+  PRINT(9998);  # Error: Matrix must be square for inverse calculation
+  PRINT(0)
+};
+  # Create matrix A
+  type matrix A := init(rows, cols);
+  
+  # Input matrix A elements
+  PRINT(3);
+  FOR(i, 0, rows-1) {
+    FOR(j, 0, cols-1) {
+      PRINT(i);
+      PRINT(j);
+      A[i][j] := INPUT(float)
+    }
+  };
+  
+  # Create vector b
+  PRINT(4);
+  type int b_size := rows;  # b should have same size as rows of A
+  type vector b := init(b_size);
+  
+  # Input vector b elements
+  PRINT(5);
+  FOR(i, 0, b_size-1) {
+    PRINT(i);
+    b[i] := INPUT(float)
+  };
+  
+  # Calculate determinant of A
+  type float det := _||A||_;
+  
+  # Check if matrix is invertible
+  IF det == 0.0 THEN {
+    PRINT(9999);  # Error: Matrix not invertible
+    PRINT(0)
+  } ELSE {
+    # Calculate inverse of A
+    type matrix cofactor := init(rows, cols);
+    type matrix adjoint := init(rows, cols);
+    type matrix inverse := init(rows, cols);
+    type matrix minor := init(rows - 1, cols - 1);
+    type int minor_row := 0;
+    type int minor_col := 0;
+    
+    # Calculate cofactor matrix
+    FOR(i, 0, rows-1) {
+      FOR(j, 0, cols-1) {
+        # Create minor matrix (A with row i and column j removed)
+        minor_row := 0;
+        FOR(r, 0, rows-1) {
+          IF r == i THEN {
+            r := r + 0
+          } ELSE {
+            minor_col := 0;
+            FOR(c, 0, cols-1) {
+              IF c == j THEN {
+                c := c + 0
+              } ELSE {
+                minor[minor_row][minor_col] := A[r][c];
+                minor_col := minor_col + 1
+              }
+            };
+            minor_row := minor_row + 1
+          }
+        };
+        
+        # Calculate minor determinant
+        type float minor_det := _||minor||_;
+        
+        # Calculate cofactor with sign adjustment
+        type float sign := 1.0;
+        IF (i+j) % 2 == 1 THEN {
+          sign := 0.0 - 1.0
+        }
+        ELSE {
+sign := 1.0
+}; 
+   cofactor[i][j] := sign * minor_det
+      }
+    };
+    
+    # Calculate adjoint (transpose of cofactor)
+    adjoint := cofactor;
+    
+    # Calculate inverse: (1/det) * adjoint
+    type float inv_det := 1.0 / det;
+    FOR(i, 0, rows-1) {
+      FOR(j, 0, cols-1) {
+        inverse[i][j] := inv_det * adjoint[i][j]
+      }
+    };
+    
+    # Convert b to a matrix for multiplication (as a column vector)
+    type matrix b_matrix := init(rows, 1);
+    FOR(i, 0, rows-1) {
+      b_matrix[i][0] := b[i]
+    };
+    type matrix x_matrix := inverse *m b_matrix;
+    type vector x1 := init(rows);  
+    FOR(i, 0, rows-1) {
+      x1[i] := x_matrix[i][0]
+    };
+    
+    # Print results
+    PRINT(6);  # Indicator for matrix A
+    PRINT(A);
+    
+    PRINT(7);  # Indicator for vector b
+    PRINT(b);
+    
+    PRINT(8);  # Indicator for solution x
+    PRINT(x1)
+  
+}

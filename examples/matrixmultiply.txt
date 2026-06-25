@@ -1,0 +1,35 @@
+# Matrix Transpose Program with Dynamic Sizing
+# Get dimensions from user
+PRINT(0);  # Indicator to enter dimensions
+type int rows1 := INPUT(int);
+type int cols1 := INPUT(int);
+# Create uninitialized matrix
+type matrix A := init(rows1, cols1);  # Creates a rows x cols matrix filled with zeros
+# Input matrix A elements
+PRINT(1);  # Indicator for matrix A input
+FOR(i, 0, rows1-1) {
+ FOR(j, 0, cols1-1) {
+   PRINT(i);
+   PRINT(j);
+   A[i][j] := INPUT(float)
+ }
+};
+type int rows2 := INPUT(int);
+type int cols2 := INPUT(int);
+type matrix B := init(rows2, cols2);  
+# Input matrix A elements
+PRINT(1);  # Indicator for matrix A input
+FOR(i, 0, rows2-1) {
+ FOR(j, 0, cols2-1) {
+   PRINT(i);
+   PRINT(j);
+   B[i][j] := INPUT(float)
+ }
+};
+type matrix multiply := A *m B;
+PRINT(2);
+PRINT(A);
+PRINT(3);
+PRINT(B);
+PRINT(4);
+PRINT(multiply)

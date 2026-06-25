@@ -1,0 +1,84 @@
+# Control Flow - While Loop
+# Iterates matrix multiplication until magnitude difference threshold is reached
+
+# Get the dimensions of the matrix (must be square for matrix multiplication with itself)
+PRINT(1);
+type int size := INPUT(int);
+
+# Create the square matrix
+type matrix A := init(size, size);
+
+# Input matrix elements
+PRINT(2);
+FOR(i, 0, size-1) {
+  FOR(j, 0, size-1) {
+    PRINT(i);
+    PRINT(j);
+    A[i][j] := INPUT(float)
+  }
+};
+
+# Set threshold
+type float threshold := 0.000001;  # 1e-6
+
+# Define a function to calculate matrix magnitude (Frobenius norm)
+# Since we can't define functions, we'll calculate it inline each time
+type float current_magnitude := 0.0;
+FOR(i, 0, size-1) {
+  FOR(j, 0, size-1) {
+    current_magnitude := current_magnitude + A[i][j] * A[i][j]
+  }
+};
+
+# Calculate square root using Babylonian method
+type float sqrt_mag := current_magnitude / 2.0;  # Initial guess
+FOR(iter, 0, 10) {
+  sqrt_mag := 0.5 * (sqrt_mag + current_magnitude / sqrt_mag)
+};
+current_magnitude := sqrt_mag;
+
+# Calculate norm difference
+type float norm_diff := current_magnitude - threshold;
+
+# Variable to count iterations
+type int iteration_count := 0;
+
+# Temporary matrix for calculations
+type matrix temp := init(size, size);
+
+# Use while loop for iteration
+WHILE norm_diff > threshold {
+  # Increment iteration counter
+  iteration_count := iteration_count + 1;
+  
+  # Matrix multiplication: A = A * A
+  A := A *m A;
+  
+  # Recalculate magnitude
+  current_magnitude := 0.0;
+  FOR(r, 0, size-1) {
+    FOR(c, 0, size-1) {
+      current_magnitude := current_magnitude + A[r][c] * A[r][c]
+    }
+  };
+  
+  # Calculate square root
+  sqrt_mag := current_magnitude / 2.0;
+  FOR(iter, 0, 10) {
+    sqrt_mag := 0.5 * (sqrt_mag + current_magnitude / sqrt_mag)
+  };
+  current_magnitude := sqrt_mag;
+  
+  # Update norm_diff
+  norm_diff := current_magnitude - threshold
+};
+
+# Print results
+PRINT(3);  # Indicator for original matrix
+PRINT(A);
+
+PRINT(4);  # Indicator for iteration count
+PRINT(iteration_count);
+
+PRINT(5);  # Indicator for final magnitude
+PRINT(current_magnitude)
