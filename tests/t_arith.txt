@@ -1,0 +1,6 @@
+# Sum of 1 to 10 equals 55
+type int total := 0;
+FOR(i, 1, 10) {
+  total := total + i
+};
+PRINT(total)

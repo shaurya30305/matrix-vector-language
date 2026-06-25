@@ -1,0 +1,8 @@
+# A times A for A is 1 2 3 4 gives 7 10 15 22
+type matrix A := init(2, 2);
+A[0][0] := 1.0;
+A[0][1] := 2.0;
+A[1][0] := 3.0;
+A[1][1] := 4.0;
+type matrix B := A *m A;
+PRINT(B)
